@@ -98,7 +98,7 @@ LICENSE      ライセンス・利用条件
 ## Play
  
 - GitHub Pages: https://hb24a065-ui.github.io/Dopa-tto-Shateki/
-- claude.ai Artifact: https://claude.ai/artifact/4tDbDQMyuQ3e28DcZ5tPLB
+
  
 No install, free. Designed for desktop browsers with a mouse. Progress is saved in the browser's localStorage.
  
