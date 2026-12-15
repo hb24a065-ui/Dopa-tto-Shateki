@@ -2,6 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- 「ドパッと射的」 企画・原案：hb24a065-ui ／ 制作支援：AI Claude（Anthropic） ／ 無断転載・改変・二次利用を禁じます。利用規約をご確認ください。 -->
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <meta name="author" content="hb24a065-ui"><meta name="generator" content="Built with Claude (Anthropic)"><meta name="copyright" content="hb24a065-ui. All rights reserved.">
 <title>ドパッと射的</title>
 <style>
@@ -189,7 +190,7 @@ function nz(t,fc,v){v*=save.cfg.vol;if(v<=.0005)return;const a=au();if(!a)return
 const arp=(a,ty)=>a.forEach((f,i)=>setTimeout(()=>tone(f,.15,ty||'square',.12),i*70));
 
 /* ---------- three setup ---------- */
-const R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(R.domElement);
+const R=new T.WebGLRenderer({antialias:save.cfg.q!==0,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(R.domElement);
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(70,1,.1,60);cam.rotation.order='YXZ';cam.position.set(0,1.6,0);sc.add(cam);
 let VW={w:innerWidth,h:innerHeight};
 function rs(){const ar=[0,16/9,16/10,4/3,21/9][(save.cfg&&save.cfg.ar)||0];let w=innerWidth,h=innerHeight;if(ar){if(w/h>ar)w=h*ar;else h=w/ar}VW={w,h};R.setPixelRatio(Math.min(devicePixelRatio,[1,1.5,2][save.cfg.q===undefined?1:save.cfg.q]));R.setSize(w,h);const el=R.domElement,hd=$('hud');el.style.left=(innerWidth-w)/2+'px';el.style.top=(innerHeight-h)/2+'px';hd.style.left=(innerWidth-w)/2+'px';hd.style.top=(innerHeight-h)/2+'px';hd.style.width=w+'px';hd.style.height=h+'px';const rt=document.documentElement.style;rt.setProperty('--vx',(innerWidth-w)/2+'px');rt.setProperty('--vy',(innerHeight-h)/2+'px');rt.setProperty('--vw',w+'px');rt.setProperty('--vh',h+'px');document.body.dataset.ar=w/h<1.25?'tall':w/h>1.9?'wide':'std';cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();
@@ -305,7 +306,7 @@ function updFx(dt){if(G){updPr(dt);updTor(dt);updMolo(dt);updSt(dt);updGre(dt);u
 function tracer(a,b,c){if(G&&G.dead){const pj=v=>{v3.copy(v).project(cam);return[(v3.x*.5+.5)*VW.w,(-v3.y*.5+.5)*VW.h]},A=pj(a),B=pj(b),l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',A[0]);l.setAttribute('y1',A[1]);l.setAttribute('x2',B[0]);l.setAttribute('y2',B[1]);l.style.stroke='#'+(c||0xff3b2a).toString(16).padStart(6,'0');$('tr').appendChild(l);setTimeout(()=>l.remove(),350);return}const m=new T.Mesh(tg,new T.MeshBasicMaterial({color:c||FX.tr,transparent:true}));m.position.copy(a).lerp(b,.5);m.lookAt(b);m.scale.z=a.distanceTo(b);sc.add(m);trs.push({m,l:.09})}
 const v3=new T.Vector3(),rgs=[],rgG=new T.RingGeometry(.6,1,16),cz0=()=>G&&ST.auto?G.cz:0;
 function ring(p,c,sz){if(!save.cfg.fx)return;const m=new T.Mesh(rgG,new T.MeshBasicMaterial({color:c,transparent:true,side:T.DoubleSide}));m.position.copy(p);m.lookAt(cam.position);sc.add(m);rgs.push({m,l:.4,sz})}
-function pop(txt,p,cls){if(!save.cfg.txt)return;v3.copy(p).project(cam);if(v3.z>1)return;const d=document.createElement('div');d.className='pop '+(cls||'');d.textContent=txt;d.style.left=(v3.x*.5+.5)*VW.w+'px';d.style.top=(-v3.y*.5+.5)*VW.h+'px';$('fl').appendChild(d);setTimeout(()=>d.remove(),800)}
+function pop(txt,p,cls){if(!save.cfg.txt||$('fl').childElementCount>40)return;v3.copy(p).project(cam);if(v3.z>1)return;const d=document.createElement('div');d.className='pop '+(cls||'');d.textContent=txt;d.style.left=(v3.x*.5+.5)*VW.w+'px';d.style.top=(-v3.y*.5+.5)*VW.h+'px';$('fl').appendChild(d);setTimeout(()=>d.remove(),800)}
 function flash(c){if(!save.cfg.fx||!save.cfg.fls)return;const f=$('flash');f.style.transition='none';f.style.background=c;f.style.opacity=1;void f.offsetWidth;f.style.transition='opacity .45s';f.style.opacity=0}
 
 /* ---------- combat ---------- */
@@ -615,7 +616,7 @@ function passB(early){const dbl=G.nc>0&&Math.random()<.35,b=20*(G.nc+1);G.coin+=
 function updBorder(){let g=0;while(G.score>=2*bdr(G.nc)&&g++<6)passB(true);
  if(G.el>=20+25*G.nc){const need=bdr(G.nc);if(G.score<need){G.bfail=need;finish();return}passB(false)}
  if(G.bq>0&&!targets.some(t=>t.boss)){const n=Math.min(G.bq,2),ks=['zig','ghost','dash','norm'].sort(()=>Math.random()-.5);G.bq-=n;for(let i=0;i<n;i++){G.nb++;spawnBoss(ks[i]);const tb=targets[targets.length-1];tb.x=n>1?(i?3.5:-3.5):0;tb.tm=i*2}}}
-function bdHud(){const e=$('bd');if(ST.tut||ST.prac){e.style.display='none';return}const need=bdr(G.nc),rem=20+25*G.nc-G.el,fin=G.time<rem,tt=Math.max(0,fin?G.time:rem),p=Math.min(100,G.score/need*100);e.style.display='block';e.innerHTML=`${fin?'クリアライン':'ボーダー'} <b>${need.toLocaleString()}</b>点 / あと${Math.ceil(tt)}秒　<small>突破 ${G.nc}　延長 ${Math.round(G.tb||0)}/15s</small>${G.rtn?`<div style="color:#7af0ff">ルート：${G.rtn.n}</div>`:''}<div class="bdb"><i style="width:${p}%;background:${G.score>=need?'#6f8':p>60?'#fc3':'#f55'}"></i></div>${G.ev?`<div style="color:#fc3">EVENT：${G.ev.n} ${Math.ceil(G.ev.t)}s</div>`:''}${G.sm>0?'<div style="color:#6f8">スコア2倍中</div>':''}`}
+function bdHud(){const e=$('bd');if(ST.tut||ST.prac){e.style.display='none';return}const need=bdr(G.nc),rem=20+25*G.nc-G.el,fin=G.time<rem,tt=Math.max(0,fin?G.time:rem),p=Math.min(100,G.score/need*100);e.style.display='block';hH('bd',`${fin?'クリアライン':'ボーダー'} <b>${need.toLocaleString()}</b>点 / あと${Math.ceil(tt)}秒　<small>突破 ${G.nc}　延長 ${Math.round(G.tb||0)}/15s</small>${G.rtn?`<div style="color:#7af0ff">ルート：${G.rtn.n}</div>`:''}<div class="bdb"><i style="width:${p}%;background:${G.score>=need?'#6f8':p>60?'#fc3':'#f55'}"></i></div>${G.ev?`<div style="color:#fc3">EVENT：${G.ev.n} ${Math.ceil(G.ev.t)}s</div>`:''}${G.sm>0?'<div style="color:#6f8">スコア2倍中</div>':''}`)}
 if(!save.rec)save.rec=[];
 function finish(){G.mode='over';G.dead=0;bgmSet('menu');md=false;G.zoom=false;document.exitPointerLock();
  const chk=!ST.tut&&!ST.prac,need=bdr(G.nc);if(chk&&!G.bfail&&G.score>=need)G.nc++;
@@ -819,6 +820,7 @@ addEventListener('keydown',e=>{if(!G)return;if(e.code==='KeyR'&&G.mode==='play')
 /* ---------- loop ---------- */
 setStage(0);let last=performance.now();
 function loop(now){try{loop0(now)}catch(e){showErr(e);try{R.render(sc,cam)}catch(_){}}}
+const _hc=new WeakMap();let _rf=0;function hH(id,v){const e=$(id);if(_hc.get(e)!==v||(v&&!e.firstChild)){_hc.set(e,v);e.innerHTML=v}}function hT(id,v){const e=$(id);v=''+v;if(e.textContent!==v)e.textContent=v}function hN(n,v){if(n.textContent!==v)n.textContent=v}
 function loop0(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
  const frozen=G&&(G.mode==='pick'||G.mode==='pause');let dw=frozen?0:dt;
  if(G&&!frozen&&G.stop>0){G.stop-=dt;if(save.cfg.fx&&save.cfg.stp)dw=0}if(G&&!frozen&&dw>0){if(G.slow>0){G.slow-=dt;if(save.cfg.fx&&save.cfg.stp)dw*=.3}if(G.dead===1)dw*=.2;else if(G.dead===2)dw*=.4}
@@ -835,10 +837,10 @@ function loop0(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)
  if(G&&gun){pivot.visible=!(G.zoom&&cam.fov<45)&&G.mode!=='over';G.rec=Math.max(0,G.rec-dw*7);let rx=G.rec*.18,py=-.28,rz=0,ry=0;
   if(G.rl>0){const t=1-G.rl/G.rlT,e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;if(G.wk==='katana'){rx=-.55*Math.min(1,t*3.5);py+=Math.sin(t*70)*.012*t;if(kgl){kgl.visible=true;kgl.material.opacity=.15+.75*t;kgl.scale.set(1+t*1.2,1+t*1.2,1)}}else{const r=reloadMo(t,e);rx=r.rx;ry=r.ry;rz=r.rz;py+=r.py}}
   if(kgl&&!(G.rl>0))kgl.visible=false;pivot.rotation.x=rx;pivot.rotation.y=ry;pivot.rotation.z=rz;pivot.position.set(.3,py,-.65+G.rec*.1);if(G.mf>0)G.mf-=dw;mf.visible=G.mf>0;if(gun.userData.fj){gun.userData.fj.visible=md&&G.flame>0;gun.userData.fj.scale.set(1,.7+Math.random()*.6,1)}}else pivot.visible=false;
- if(G){$('tm').textContent=ST.tut||ST.prac?'∞':Math.max(0,Math.ceil(G.time));$('tm').className=G.time<=10?'w':'';$('sc').textContent=G.score.toLocaleString();$('cb').textContent=G.combo>1?G.combo+' COMBO!':'';
-  $('lv').textContent='Lv'+G.lv;$('ui').style.width=G.ult+'%';$('ug').firstChild.textContent='Q '+ULN[G.uk]+(G.ux>0?' 発動中! '+G.ux.toFixed(1)+'秒':G.storm>0?' 発動中! '+G.storm.toFixed(1)+'秒':G.flame>0?' 発動中! '+G.flame.toFixed(1)+'秒':G.rail>0?' 発動中! 残り'+G.rail+'発':G.dead?' 発動中!':'');R.domElement.style.filter=G.dead?'grayscale(1) contrast(1.2)':'';bdHud();$('tut').style.display=ST.tut||ST.prac?'block':'none';if(ST.prac)$('tut').textContent='練習場：Tabキーで練習パネル（武器・必殺技・的・ボス・強化を自由に変更）';if(ST.tut)$('tut').textContent='STEP '+(G.ts+1)+'/'+TS.length+'　'+TS[G.ts][0];const bs=targets.find(t=>t.boss);$('bb').style.display=bs?'block':'none';if(bs)$('bi').style.width=Math.max(0,bs.hp/bs.mhp*100)+'%';$('ug').className=G.ult>=100&&!G.dead?'rdy':'';$('lk').className=G.dead?'on':G.storm>0||G.rail>0||G.flame>0||G.ux>0?'on2':'';$('lk').innerHTML=G.dead?G.locks.map(t=>{v3.copy(t.g.position).project(cam);return v3.z<1?`<i style="left:${(v3.x*.5+.5)*VW.w}px;top:${(-v3.y*.5+.5)*VW.h}px"></i>`:''}).join(''):'';$('xpi').style.width=Math.min(100,G.xp/G.need*100)+'%';const m=magMax();
-  $('am').innerHTML=`<small>${W[G.wk].n}${G.rl>0?'　RELOADING…':''}</small><div style="font-size:56px;line-height:1">${G.ammo}<span style="font-size:26px;opacity:.7"> / ${m}</span></div><div style="font-size:15px">${m<=20?'●'.repeat(Math.max(0,G.ammo))+'<s>'+'●'.repeat(Math.max(0,m-G.ammo))+'</s>':'<div class="bdb"><i style="width:'+(G.ammo/m*100)+'%;background:#fc3"></i></div>'}</div>`;
+ if(G){hT('tm',ST.tut||ST.prac?'∞':Math.max(0,Math.ceil(G.time)));$('tm').className=G.time<=10?'w':'';if(G._ss!==G.score){G._ss=G.score;G._st=G.score.toLocaleString()}hT('sc',G._st);hT('cb',G.combo>1?G.combo+' COMBO!':'');
+  hT('lv','Lv'+G.lv);$('ui').style.width=G.ult+'%';hN($('ug').firstChild,'Q '+ULN[G.uk]+(G.ux>0?' 発動中! '+G.ux.toFixed(1)+'秒':G.storm>0?' 発動中! '+G.storm.toFixed(1)+'秒':G.flame>0?' 発動中! '+G.flame.toFixed(1)+'秒':G.rail>0?' 発動中! 残り'+G.rail+'発':G.dead?' 発動中!':''));R.domElement.style.filter=G.dead?'grayscale(1) contrast(1.2)':'';bdHud();$('tut').style.display=ST.tut||ST.prac?'block':'none';if(ST.prac)$('tut').textContent='練習場：Tabキーで練習パネル（武器・必殺技・的・ボス・強化を自由に変更）';if(ST.tut)$('tut').textContent='STEP '+(G.ts+1)+'/'+TS.length+'　'+TS[G.ts][0];const bs=targets.find(t=>t.boss);$('bb').style.display=bs?'block':'none';if(bs)$('bi').style.width=Math.max(0,bs.hp/bs.mhp*100)+'%';$('ug').className=G.ult>=100&&!G.dead?'rdy':'';$('lk').className=G.dead?'on':G.storm>0||G.rail>0||G.flame>0||G.ux>0?'on2':'';hH('lk',G.dead?G.locks.map(t=>{v3.copy(t.g.position).project(cam);return v3.z<1?`<i style="left:${(v3.x*.5+.5)*VW.w}px;top:${(-v3.y*.5+.5)*VW.h}px"></i>`:''}).join(''):'');$('xpi').style.width=Math.min(100,G.xp/G.need*100)+'%';const m=magMax();
+  hH('am',`<small>${W[G.wk].n}${G.rl>0?'　RELOADING…':''}</small><div style="font-size:56px;line-height:1">${G.ammo}<span style="font-size:26px;opacity:.7"> / ${m}</span></div><div style="font-size:15px">${m<=20?'●'.repeat(Math.max(0,G.ammo))+'<s>'+'●'.repeat(Math.max(0,m-G.ammo))+'</s>':'<div class="bdb"><i style="width:'+(G.ammo/m*100)+'%;background:#fc3"></i></div>'}</div>`);
   $('scope').style.display=G.zoom&&cam.fov<40?'block':'none'}
- R.render(sc,cam)}
+ if(G||(_rf=!_rf))R.render(sc,cam)}
 requestAnimationFrame(loop);show('title');
 </script></body></html>
