@@ -15,7 +15,7 @@
 ## 遊ぶ
  
 - GitHub Pages：https://hb24a065-ui.github.io/Dopa-tto-Shateki/
-- claude.ai Artifact：https://claude.ai/artifact/4tDbDQMyuQ3e28DcZ5tPLB
+
  
 インストール不要・無料。PCのブラウザ（マウス操作）向けです。進行データはブラウザの localStorage に保存されます。
  
