@@ -1,0 +1,108 @@
+Dopa-tto Shateki (ドパッと射的) — Terms of Use / 利用条件
+
+Copyright (c) 2026 hb24a065-ui. All rights reserved.
+Concept and original idea: hb24a065-ui
+Development support: AI "Claude" (Anthropic)
+
+This is NOT an open-source license. / これはオープンソースライセンスではありません。
+
+-----------------------------------------------------------------------
+English
+-----------------------------------------------------------------------
+
+1. Ownership
+   All rights in the game, including its idea, concept, specifications,
+   world, name and systems, and in the program (HTML/JavaScript) and other
+   components in this repository, belong to hb24a065-ui ("the Planner"),
+   except for parts in which no right arises under applicable law and
+   except for third-party components listed in section 6.
+
+2. Permitted
+   a. Playing the game in a web browser.
+   b. Live-streaming, posting videos of, and publishing screenshots of
+      gameplay, with no need to ask for permission. Crediting the game name
+      and the Planner is appreciated but optional.
+   c. Viewing this repository on GitHub, and forking it as permitted by
+      GitHub's Terms of Service, solely for those purposes.
+
+3. Prohibited
+   a. Copying, reposting, or redistributing the source code, program,
+      images, sounds, data, or other components, except as in 2(c).
+   b. Reverse engineering, tampering with, or modifying them; publishing
+      or distributing modified versions; publishing tampered save data.
+   c. Creating, publishing, or selling works that use all or part of the
+      game, or its concept, specifications or systems, and any other
+      derivative use.
+   d. Claiming the game as your own work.
+   e. Use for political activity, election campaigns, or political
+      propaganda or solicitation.
+   f. Use to promote, prepare for, train for, or justify terrorism,
+      violence, crime, or other illegal acts.
+   g. Use for defamation, discrimination, or harassment of any person or
+      group, use against public order and morals, use that infringes the
+      rights of third parties, or conduct that harms the reputation of the
+      Planner or the game.
+
+4. Disclaimer
+   The game is provided "AS IS", without warranty of any kind, express or
+   implied, including merchantability, fitness for a particular purpose,
+   and non-infringement. To the extent permitted by law, the Planner is not
+   liable for any damages, including loss of save data, arising from use of
+   the game. The game was created with AI assistance and may contain
+   unexpected expressions or bugs.
+
+5. Violations and governing law
+   On violation, the Planner may request removal of published material and
+   cessation of use, and may take legal action in serious cases. This
+   license is governed by the laws of Japan. The Planner may change the
+   game, stop publishing it, or revise these terms without notice.
+
+6. Third-party components
+   three.js (https://threejs.org/) is loaded from a CDN and is NOT included
+   in this repository. three.js is distributed under the MIT License,
+   Copyright (c) 2010-2021 three.js authors.
+
+-----------------------------------------------------------------------
+日本語（参考訳）
+-----------------------------------------------------------------------
+※ 解釈に差がある場合は、企画者の意図としてゲーム内「利用規約・クレジット」を
+  優先して参照してください。
+
+1. 権利
+   本ゲームのアイデア・企画・仕様・世界観・名称・システム、およびこの
+   リポジトリ内のプログラム（HTML・JavaScript）等の構成物に関する権利は、
+   hb24a065-ui（以下「企画者」）に帰属します（法令上、権利が生じない部分、
+   および第6項の第三者の構成物を除く）。
+
+2. 許可すること
+   a. ブラウザでのプレイ。
+   b. プレイ配信、動画投稿、スクリーンショットの公開（連絡・許可は不要。
+      ゲーム名と企画者名の記載は任意）。
+   c. GitHub上でのこのリポジトリの閲覧と、GitHub利用規約が認めるフォーク
+      （それらの目的に限る）。
+
+3. 禁止すること
+   a. ソースコード、プログラム、画像、音、データ等の複製・転載・再配布
+      （2(c)を除く）。
+   b. 解析、改ざん、改造、改造版の公開・配布、不正な保存データの公開。
+   c. 本ゲームの一部・全部、企画・仕様・システムを流用した作品の制作・
+      公開・販売、その他の二次利用。
+   d. 本ゲームを自作と偽ること。
+   e. 政治活動・選挙運動・政治的な宣伝や勧誘への利用。
+   f. テロ、暴力、犯罪、その他違法行為の助長・宣伝・準備・訓練・正当化への利用。
+   g. 誹謗中傷・差別・嫌がらせ、公序良俗に反する利用、第三者の権利を侵害する
+      利用、企画者や本ゲームの信用を損なう行為。
+
+4. 免責
+   本ゲームは現状のまま提供し、いかなる保証もしません。法令で認められる範囲で、
+   保存データの消失を含む損害について企画者は責任を負いません。AIを使って
+   制作しているため、想定しない表現や不具合が含まれる可能性があります。
+
+5. 違反時・準拠法
+   違反時は、公開の取り下げや利用の中止を求めることがあり、悪質な場合は法的
+   措置を取ることがあります。日本法に従います。予告なく、内容の変更・公開の
+   停止・規約の改定を行うことがあります。
+
+6. 第三者の構成物
+   three.js はCDNから読み込まれ、このリポジトリには含まれません。three.js は
+   MIT License（Copyright (c) 2010-2021 three.js authors）で配布されています。
